@@ -128,8 +128,3 @@
     @apply font-mono;
     }
 }
-
-html, body, #root {
-  min-height: 100vh;
-  background-color: hsl(var(--background));
-}

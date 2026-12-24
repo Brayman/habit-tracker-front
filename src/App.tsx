@@ -1,23 +1,60 @@
-import { useState } from 'react'
 import './App.css'
 
-import { HabbitCard } from '#components/habitCard'
-import { Card } from '#components/ui/card'
+import { HabitCard } from '#components/habitCard'
+import { QueryClient, useQuery } from "@tanstack/react-query"
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import { HabitFormPage } from '#components/CreateHabitDialog'
+import { Button } from '#components/ui/button'
+import { HabitPage } from './pages/HabitPage'
+import { getHabits, type Habit } from '#lib/api'
 
-function App() {
-  const [count, setCount] = useState(0)
+const API_URL = "https://habit-tracker-backend-production-6ade5b4c.up.railway.app"
+
+
+export function HomePage() {
+  const { data: habits, isLoading, error } = useQuery<Habit[]>({
+    queryKey: ["habits"],
+    queryFn: getHabits
+  })
 
   return (
-    <Card className="min-h-screen p-4 md:p-6 lg:p-8">
-      <div className="max-w-5xl mx-auto space-y-4">
-        <HabbitCard />
-        <HabbitCard />
-      
-    
-      
+    <div className="min-h-screen bg-background p-4 md:p-6 lg:p-8">
+      <div className="max-w-5xl mx-auto space-y-6">
+        <div className="flex items-center justify-between">
+          <h1 className="text-2xl font-semibold">Мои привычки</h1>
+          <Button asChild>
+            <Link to="/habits/new">Добавить привычку</Link>
+          </Button>
+        </div>
+
+        {isLoading && <p className="text-muted-foreground">Загрузка...</p>}
+        {error && <p className="text-destructive">Ошибка загрузки</p>}
+
+        <div className="space-y-4">
+          {habits?.map((habit) => (
+            <HabitCard key={habit.id} habit={habit} />
+          ))}
+        </div>
+
+        {habits?.length === 0 && !isLoading && (
+          <p className="text-center text-muted-foreground py-10">
+            Пока нет привычек. Создай первую!
+          </p>
+        )}
       </div>
-    </Card>
+    </div>
   )
 }
 
-export default App
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/habits/new" element={<HabitFormPage />} />
+        <Route path="/habits/:id/edit" element={<HabitFormPage />} />
+        <Route path="/habits/:id" element={<HabitPage />} />
+      </Routes>
+    </BrowserRouter>
+  )
+}
