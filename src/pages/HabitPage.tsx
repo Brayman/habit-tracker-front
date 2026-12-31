@@ -7,6 +7,7 @@ import { HabitHeatmap } from "../components/Heatmap/HabitHeatmap"
 import { ArrowLeft, PencilSimple } from "@phosphor-icons/react"
 import { getHabit } from "#lib/api"
 import { HabitCalendar } from "#components/HabitCalendar"
+import { DeleteHabitButton } from "#components/DeleteHabitButton"
 
 
 export function HabitPage() {
@@ -48,12 +49,15 @@ export function HabitPage() {
           <Link to="/" className={buttonVariants({ variant: "ghost", size: "icon" })}>
             <ArrowLeft />
           </Link>
+          <div className="flex items-center justify-between">
           <Link
             to={`/habits/${id}/edit`}
             className={buttonVariants({ variant: "ghost", size: "icon" })}
           >
             <PencilSimple />
           </Link>
+          <DeleteHabitButton habitId={habit.id} habitName={habit.name} />
+          </div>
         </div>
 
         <div className="flex items-center gap-3">

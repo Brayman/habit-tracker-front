@@ -1,8 +1,10 @@
 import { Marker, MarkerContent, MarkerIcon } from "#components/ui/marker"
-import { ArrowClockwiseIcon, CheckCircleIcon, NotePencilIcon, TrashIcon, XCircleIcon } from "@phosphor-icons/react"
+import { ArrowClockwiseIcon, ArrowLeft, CheckCircleIcon, NotePencilIcon, QuestionIcon, TrashIcon, XCircleIcon } from "@phosphor-icons/react"
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card"
 import { useQuery } from "@tanstack/react-query"
 import { getLogs } from "#lib/api"
+import { Link } from "react-router-dom"
+import { buttonVariants } from "#components/ui/button"
 type Event = {
   id: number
   event_type: "completed" | "uncompleted" | "created" | "updated" | "renamed" | "description_changed"
@@ -91,12 +93,22 @@ function SmartMarkerContent({event}) {
       )
     case 'deleted':
       return (
-        <MarkerIcon>
-          <TrashIcon />
-        </MarkerIcon>
+        <>
+          <MarkerIcon>
+            <TrashIcon />
+          </MarkerIcon>
+          <MarkerContent>{`${event.habit_name} ${event.event_type}`}</MarkerContent>
+        </>
       )
     default:
-      break;
+      return (
+        <>
+          <MarkerIcon>
+            <QuestionIcon />
+          </MarkerIcon>
+          <MarkerContent>{`${event.habit_name} unknown event type ${event.event_type}`}</MarkerContent>
+        </>
+      )
   }
 }
 
@@ -111,7 +123,6 @@ if (!logs.length) {
 return (
 <Card>
 <CardHeader>
-<CardTitle className="text-base">История</CardTitle>
 </CardHeader>
 <CardContent>
 <p className="text-sm text-muted-foreground">Пока нет событий</p>
@@ -122,11 +133,17 @@ return (
 
 return (
 <Card>
+  <CardHeader className="flex justify-between">
+    <Link to="/" className={buttonVariants({ variant: "ghost", size: "icon" })}>
+            <ArrowLeft />
+    </Link>
+    <CardTitle className="text-base">История</CardTitle>
+  </CardHeader>
   {logs.map((event, index) => {
     const config = eventConfig[event.event_type] || eventConfig.updated
     const isLast = index === logs.length - 1
       return (
-          <Marker >
+          <Marker key={event.id}>
             <SmartMarkerContent event={event} />
           </Marker>
         )

@@ -101,3 +101,10 @@ export async function unmarkDay(habitId: number, date: string) {
   }
   return res.json()
 }
+
+export async function deleteHabit(habitId: number) {
+  const res = await fetch(`${API_URL}/habits/${habitId}`, {method: "DELETE"})
+  if (!res.ok) throw new Error('deleting habit error')    
+  
+  return res.json()
+}
