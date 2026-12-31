@@ -15,7 +15,13 @@ export async function getHabits(): Promise<Habit[]> {
   return res.json()
 }
 
-export async function createHabit(name: string, description?: string) {
+export async function getLogs(): Promise<Habit[]> {
+  const res = await fetch(`${API_URL}/logs/`)
+  if (!res.ok) throw new Error("Не удалось загрузить журнал")
+  return res.json()
+}
+
+export async function createHabit(name: string, description?: string | null) {
   const res = await fetch(`${API_URL}/habits/`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -25,7 +31,7 @@ export async function createHabit(name: string, description?: string) {
   return res.json()
 }
 
-export async function updateHabit(id: number, data: { name?: string; description?: string }) {
+export async function updateHabit(id: number, data: { name?: string; description?: string | null}) {
   const res = await fetch(`${API_URL}/habits/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },

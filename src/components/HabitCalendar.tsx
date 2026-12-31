@@ -57,7 +57,8 @@ export function HabitCalendar({ habitId, completedDates }: HabitCalendarProps) {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["habits"] })
-      queryClient.invalidateQueries({ queryKey: ["habit", habitId] })
+      queryClient.invalidateQueries({ queryKey: ["logs"] })
+      return queryClient.invalidateQueries({ queryKey: ["habit"] })
     },
     onError: (error: Error) => {
       toast.error(error.message || "Ошибка")
@@ -65,6 +66,7 @@ export function HabitCalendar({ habitId, completedDates }: HabitCalendarProps) {
   })
 
   const handleSelect = (date: Date | undefined) => {
+    if (toggleMutation.isPending) return
     if (!date) return
     // Не даём отмечать будущие дни
     const today = new Date()

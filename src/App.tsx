@@ -7,8 +7,8 @@ import { HabitFormPage } from '#components/CreateHabitDialog'
 import { Button } from '#components/ui/button'
 import { HabitPage } from './pages/HabitPage'
 import { getHabits, type Habit } from '#lib/api'
-
-const API_URL = "https://habit-tracker-backend-production-6ade5b4c.up.railway.app"
+import { HabitEventTimeline } from './pages/HabitLogPage'
+import { FilmScriptIcon } from '@phosphor-icons/react'
 
 
 export function HomePage() {
@@ -22,7 +22,10 @@ export function HomePage() {
       <div className="max-w-5xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-semibold">Мои привычки</h1>
-          <Button asChild>
+          <Button variant='outline'>
+            <Link to="/logs"><FilmScriptIcon/></Link>
+          </Button>
+          <Button >
             <Link to="/habits/new">Добавить привычку</Link>
           </Button>
         </div>
@@ -54,6 +57,7 @@ export default function App() {
         <Route path="/habits/new" element={<HabitFormPage />} />
         <Route path="/habits/:id/edit" element={<HabitFormPage />} />
         <Route path="/habits/:id" element={<HabitPage />} />
+        <Route path="/logs" element={<HabitEventTimeline />} />
       </Routes>
     </BrowserRouter>
   )
